@@ -25,9 +25,15 @@ window.onload = async () => {
   if(code) {
     try {
       const response = await axios.post(`${process.env.BACK_END_URL}/login`, { code });
-      const user = response.data;
+      const { token } = response.data;
+      localStorage.setItem("token", token);
+      console.log("jwt:", token);
+
+      const perfil = await axios.get(`${process.env.BACK_END_URL}/perfil`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
       alert("você está logado! Verifique o console");
-      console.log(user);
+      console.log("perfil:", perfil.data);
     } catch (err) {
       alert("Ops, deu erro! Verifique o console");
       console.log("err", err);

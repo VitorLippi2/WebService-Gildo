@@ -740,9 +740,16 @@ window.onload = async ()=>{
         const response = await (0, _axiosDefault.default).post(`${"http://localhost:4567"}/login`, {
             code
         });
-        const user = response.data;
+        const { token } = response.data;
+        localStorage.setItem("token", token);
+        console.log("jwt:", token);
+        const perfil = await (0, _axiosDefault.default).get(`${"http://localhost:4567"}/perfil`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
         alert("voc\xea est\xe1 logado! Verifique o console");
-        console.log(user);
+        console.log("perfil:", perfil.data);
     } catch (err) {
         alert("Ops, deu erro! Verifique o console");
         console.log("err", err);
